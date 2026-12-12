@@ -6,114 +6,332 @@
 <title>Anant TVS | Customer Feedback</title>
 
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f3f6fc;color:#102b55;font-family:Arial,sans-serif}
-.container{max-width:650px;margin:auto;background:white;min-height:100vh;box-shadow:0 5px 30px #102b5515}
-
-.hero{
-min-height:260px;
-background:linear-gradient(rgba(4,17,39,.35),rgba(4,17,39,.75)),url("showroom.png") center/cover no-repeat;
-display:flex;flex-direction:column;justify-content:center;align-items:center;
-text-align:center;color:white;padding:25px;border-bottom:7px solid #e31b35
+* {
+    box-sizing: border-box;
 }
-.hero h1{font-size:clamp(32px,8vw,48px);font-weight:900;letter-spacing:2px;margin:0}
-.hero p{font-size:16px;font-weight:bold;letter-spacing:3px;margin:10px 0 0}
 
-.content{padding:25px 20px}
-.intro{text-align:center;margin-bottom:22px}
-.intro h2{font-size:27px;margin:0 0 10px}
-.intro p{color:#52627b;line-height:1.5;font-size:15px}
+body {
+    margin: 0;
+    background: #f3f6fc;
+    color: #102b55;
+    font-family: Arial, sans-serif;
+}
 
-.card{background:white;border:1px solid #e0e8f4;border-radius:17px;padding:17px;margin-bottom:14px;box-shadow:0 4px 14px #102b5509}
-.section-title{font-size:18px;font-weight:bold;margin:0 0 15px}
-.help-text{color:#52627b;font-size:14px;line-height:1.5}
+.container {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    min-height: 100vh;
+    box-shadow: 0 5px 30px #102b5515;
+}
 
-.stars{display:flex;justify-content:center;gap:9px}
-.star{background:none;border:0;padding:0;font-size:45px;color:#d7dfeb;cursor:pointer}
-.star.active{color:#ffb900}
-.rating-label{text-align:center;margin-top:10px;font-size:14px;color:#16834a;min-height:20px}
+.hero {
+    min-height: 260px;
+    background:
+        linear-gradient(rgba(4,17,39,.35),rgba(4,17,39,.75)),
+        url("showroom.png") center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 25px;
+    border-bottom: 7px solid #e31b35;
+}
 
-.comment{display:flex;align-items:flex-start;gap:11px;border:1px solid #dce5f1;border-radius:12px;padding:13px;margin-bottom:9px;cursor:pointer;font-size:14px;line-height:1.6}
-.comment.selected{border:2px solid #159447;background:#effaf3}
-.comment input{margin-top:4px;accent-color:#159447;flex-shrink:0}
+.hero h1 {
+    font-size: clamp(32px,8vw,48px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin: 0;
+}
 
-.more-button{width:100%;padding:13px;border-radius:10px;background:#edf5ff;color:#0759c7;border:1px solid #cbdfff;font-size:15px;font-weight:bold;cursor:pointer}
+.hero p {
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin: 10px 0 0;
+}
 
-textarea{width:100%;min-height:130px;resize:vertical;padding:14px;font-family:Arial,sans-serif;font-size:15px;line-height:1.6;border:1px solid #dce5f1;border-radius:12px;color:#102b55}
-textarea:focus{outline:2px solid #8bb9fa}
-.counter{text-align:right;font-size:12px;color:#687890;margin-top:5px}
+.content {
+    padding: 25px 20px;
+}
 
-.action-button{width:100%;background:#0759c7;color:white;padding:17px 12px;border:0;border-radius:12px;margin-top:17px;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 5px 14px #0759c72c}
-.action-button:disabled{opacity:.6}
-.status{text-align:center;font-size:13px;color:#16834a;margin-top:12px;line-height:1.5}
-.note{background:#edf5ff;padding:13px;border-radius:11px;margin-top:15px;color:#334e70;font-size:13px;line-height:1.6}
-.footer{background:#102b55;color:white;text-align:center;padding:22px 15px;font-size:14px}
+.intro {
+    text-align: center;
+    margin-bottom: 22px;
+}
 
-@media(max-width:420px){
-.hero{min-height:210px}
-.content{padding:20px 13px}
-.star{font-size:38px}
-.intro h2{font-size:23px}
+.intro h2 {
+    font-size: 27px;
+    margin: 0 0 10px;
+}
+
+.intro p {
+    color: #52627b;
+    line-height: 1.5;
+    font-size: 15px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e0e8f4;
+    border-radius: 17px;
+    padding: 17px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 14px #102b5509;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0 0 15px;
+}
+
+.help-text {
+    color: #52627b;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.stars {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+}
+
+.star {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-size: 45px;
+    color: #d7dfeb;
+    cursor: pointer;
+}
+
+.star.active {
+    color: #ffb900;
+}
+
+.rating-label {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 14px;
+    color: #16834a;
+    min-height: 20px;
+}
+
+.comment {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    border: 1px solid #dce5f1;
+    border-radius: 12px;
+    padding: 13px;
+    margin-bottom: 9px;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.comment.selected {
+    border: 2px solid #159447;
+    background: #effaf3;
+}
+
+.comment input {
+    margin-top: 4px;
+    accent-color: #159447;
+    flex-shrink: 0;
+}
+
+.more-button {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    background: #edf5ff;
+    color: #0759c7;
+    border: 1px solid #cbdfff;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+textarea {
+    width: 100%;
+    min-height: 130px;
+    resize: vertical;
+    padding: 14px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    border: 1px solid #dce5f1;
+    border-radius: 12px;
+    color: #102b55;
+}
+
+textarea:focus {
+    outline: 2px solid #8bb9fa;
+}
+
+.counter {
+    text-align: right;
+    font-size: 12px;
+    color: #687890;
+    margin-top: 5px;
+}
+
+.action-button {
+    width: 100%;
+    background: #0759c7;
+    color: white;
+    padding: 17px 12px;
+    border: 0;
+    border-radius: 12px;
+    margin-top: 17px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 14px #0759c72c;
+}
+
+.action-button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.status {
+    text-align: center;
+    font-size: 13px;
+    color: #16834a;
+    margin-top: 12px;
+    line-height: 1.5;
+}
+
+.note {
+    background: #edf5ff;
+    padding: 13px;
+    border-radius: 11px;
+    margin-top: 15px;
+    color: #334e70;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.footer {
+    background: #102b55;
+    color: white;
+    text-align: center;
+    padding: 22px 15px;
+    font-size: 14px;
+}
+
+@media(max-width:420px) {
+    .hero {
+        min-height: 210px;
+    }
+
+    .content {
+        padding: 20px 13px;
+    }
+
+    .star {
+        font-size: 38px;
+    }
+
+    .intro h2 {
+        font-size: 23px;
+    }
 }
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
 <header class="hero">
-<h1>ANANT TVS</h1>
-<p>VIJAYRAGHAVGARH</p>
+    <h1>ANANT TVS</h1>
+    <p>VIJAYRAGHAVGARH</p>
 </header>
 
 <main class="content">
 
 <div class="intro">
-<h2>Share Your Experience</h2>
-<p>Your honest feedback helps us serve you better and improve our services.</p>
+    <h2>Share Your Experience</h2>
+    <p>
+        Your honest feedback helps us serve you better
+        and improve our services.
+    </p>
 </div>
 
 <section class="card">
-<h3 class="section-title">1. Rate Your Experience</h3>
-<div class="stars">
-<button class="star" data-rating="1">★</button>
-<button class="star" data-rating="2">★</button>
-<button class="star" data-rating="3">★</button>
-<button class="star" data-rating="4">★</button>
-<button class="star" data-rating="5">★</button>
-</div>
-<div class="rating-label" id="ratingLabel">Please select your rating</div>
+
+    <h3 class="section-title">1. Rate Your Experience</h3>
+
+    <div class="stars">
+        <button type="button" class="star" data-rating="1">★</button>
+        <button type="button" class="star" data-rating="2">★</button>
+        <button type="button" class="star" data-rating="3">★</button>
+        <button type="button" class="star" data-rating="4">★</button>
+        <button type="button" class="star" data-rating="5">★</button>
+    </div>
+
+    <div class="rating-label" id="ratingLabel">
+        Please select your rating
+    </div>
+
 </section>
 
 <section class="card">
-<h3 class="section-title">2. Choose a Review Suggestion</h3>
-<p class="help-text">Choose a suggestion that matches your actual experience. You can edit it below.</p>
-<div id="comments"></div>
-<button class="more-button" id="moreButton">+ Show 17 More Suggestions ↓</button>
+
+    <h3 class="section-title">2. Choose a Review Suggestion</h3>
+
+    <p class="help-text">
+        Choose a suggestion that matches your actual experience.
+        You can edit it below.
+    </p>
+
+    <div id="comments"></div>
+
+    <button type="button" class="more-button" id="moreButton">
+        + Show 17 More Suggestions ↓
+    </button>
+
 </section>
 
 <section class="card">
-<h3 class="section-title">3. Your Review</h3>
-<textarea id="reviewText" maxlength="1000" placeholder="Write about your experience..."></textarea>
-<div class="counter" id="counter">0 / 1000</div>
 
-<button class="action-button" id="submitButton">
-SHARE YOUR FEEDBACK →
-</button>
+    <h3 class="section-title">3. Your Review</h3>
 
-<div class="status" id="status"></div>
+    <textarea
+        id="reviewText"
+        maxlength="1000"
+        placeholder="Write about your experience..."
+    ></textarea>
 
-<div class="note">
-Your review will be copied and Google Reviews will open. Please select your own rating, paste your review and submit it yourself.
-</div>
+    <div class="counter" id="counter">0 / 1000</div>
+
+    <button type="button" class="action-button" id="submitButton">
+        SHARE YOUR FEEDBACK →
+    </button>
+
+    <div class="status" id="status" aria-live="polite"></div>
+
+    <div class="note">
+        Your review will be copied and Google Reviews will open.
+        Please select your own rating, paste your review and submit it yourself.
+    </div>
+
 </section>
 
 </main>
 
 <footer class="footer">
-Thank You for Choosing Anant TVS ❤️
-<br><br>
-Vijayraghavgarh, Madhya Pradesh
+    Thank You for Choosing Anant TVS ❤️
+    <br><br>
+    Vijayraghavgarh, Madhya Pradesh
 </footer>
 
 </div>
@@ -173,110 +391,229 @@ let showAll = false;
 const commentsBox = document.getElementById("comments");
 const reviewText = document.getElementById("reviewText");
 const status = document.getElementById("status");
+const submitButton = document.getElementById("submitButton");
+
+// STAR RATING
 
 document.querySelectorAll(".star").forEach(star => {
-star.addEventListener("click", () => {
-selectedRating = Number(star.dataset.rating);
 
-document.querySelectorAll(".star").forEach(item => {
-item.classList.toggle("active",Number(item.dataset.rating)<=selectedRating);
+    star.addEventListener("click", () => {
+
+        selectedRating = Number(star.dataset.rating);
+
+        document.querySelectorAll(".star").forEach(item => {
+
+            item.classList.toggle(
+                "active",
+                Number(item.dataset.rating) <= selectedRating
+            );
+
+        });
+
+        document.getElementById("ratingLabel").textContent =
+            selectedRating + " Star(s) selected";
+
+    });
+
 });
 
-document.getElementById("ratingLabel").textContent =
-selectedRating + " Star(s) selected";
-});
-});
+// REVIEW SUGGESTIONS
 
 function renderComments() {
-commentsBox.innerHTML = "";
 
-suggestions.forEach((comment,index) => {
-if (!showAll && index >= 3) return;
+    commentsBox.innerHTML = "";
 
-const label = document.createElement("label");
-label.className = "comment";
+    suggestions.forEach((comment, index) => {
 
-const radio = document.createElement("input");
-radio.type = "radio";
-radio.name = "reviewSuggestion";
-radio.value = index;
+        if (!showAll && index >= 3) return;
 
-const span = document.createElement("span");
-span.textContent = comment;
+        const label = document.createElement("label");
+        label.className = "comment";
 
-radio.addEventListener("change", () => {
-document.querySelectorAll(".comment").forEach(item => item.classList.remove("selected"));
-label.classList.add("selected");
-reviewText.value = comment;
-updateCounter();
-status.textContent = "";
-});
+        const radio = document.createElement("input");
 
-label.append(radio,span);
-commentsBox.appendChild(label);
-});
+        radio.type = "radio";
+        radio.name = "reviewSuggestion";
+        radio.value = index;
+
+        const span = document.createElement("span");
+        span.textContent = comment;
+
+        radio.addEventListener("change", () => {
+
+            document.querySelectorAll(".comment").forEach(item => {
+                item.classList.remove("selected");
+            });
+
+            label.classList.add("selected");
+
+            reviewText.value = comment;
+
+            updateCounter();
+
+            status.textContent = "";
+
+        });
+
+        label.append(radio, span);
+
+        commentsBox.appendChild(label);
+
+    });
+
 }
+
+// SHOW MORE / LESS
 
 const moreButton = document.getElementById("moreButton");
 
 moreButton.addEventListener("click", () => {
-showAll = !showAll;
-renderComments();
-moreButton.textContent = showAll
-? "Show Less ↑"
-: "+ Show 17 More Suggestions ↓";
+
+    showAll = !showAll;
+
+    renderComments();
+
+    moreButton.textContent = showAll
+        ? "Show Less ↑"
+        : "+ Show 17 More Suggestions ↓";
+
 });
+
+// DEFAULT FIRST SUGGESTION
 
 renderComments();
 
 const firstRadio = commentsBox.querySelector("input");
+
 firstRadio.checked = true;
+
 firstRadio.dispatchEvent(new Event("change"));
 
+// CHARACTER COUNTER
+
 function updateCounter() {
-document.getElementById("counter").textContent =
-reviewText.value.length + " / 1000";
+
+    document.getElementById("counter").textContent =
+        reviewText.value.length + " / 1000";
+
 }
 
 reviewText.addEventListener("input", () => {
-updateCounter();
-status.textContent = "";
+
+    updateCounter();
+
+    status.textContent = "";
+
 });
 
-document.getElementById("submitButton").addEventListener("click", async () => {
+// COPY FALLBACK
 
-const review = reviewText.value.trim();
+async function copyReview(review) {
 
-if (!review) {
-alert("Please select or write your review first.");
-return;
+    // Modern clipboard API
+    try {
+
+        if (navigator.clipboard && window.isSecureContext) {
+
+            await navigator.clipboard.writeText(review);
+
+            return true;
+
+        }
+
+    } catch (error) {
+
+        console.log("Modern clipboard copy failed:", error);
+
+    }
+
+    // Fallback for browsers where clipboard API is unavailable
+    try {
+
+        const temporaryTextarea = document.createElement("textarea");
+
+        temporaryTextarea.value = review;
+
+        temporaryTextarea.style.position = "fixed";
+        temporaryTextarea.style.left = "-9999px";
+        temporaryTextarea.style.top = "0";
+
+        document.body.appendChild(temporaryTextarea);
+
+        temporaryTextarea.focus();
+        temporaryTextarea.select();
+
+        const copied = document.execCommand("copy");
+
+        document.body.removeChild(temporaryTextarea);
+
+        return copied;
+
+    } catch (error) {
+
+        console.log("Fallback clipboard copy failed:", error);
+
+        return false;
+
+    }
+
 }
 
-const googleWindow = window.open("about:blank","_blank");
+// SHARE FEEDBACK BUTTON
 
-try {
-await navigator.clipboard.writeText(review);
+submitButton.addEventListener("click", async () => {
 
-status.textContent =
-"Review copied! Paste it on Google Reviews.";
+    const review = reviewText.value.trim();
 
-if (googleWindow) {
-googleWindow.location.href = GOOGLE_URL;
-} else {
-window.location.href = GOOGLE_URL;
-}
+    if (!review) {
 
-} catch(error) {
+        alert("Please select or write your review first.");
 
-if (googleWindow) googleWindow.close();
+        return;
 
-status.textContent =
-"Clipboard access failed. Please allow clipboard access and try again.";
+    }
 
-}
+    // Open Google immediately during the button click.
+    // Do not wait for clipboard permission before opening it.
+
+    const googleWindow = window.open(GOOGLE_URL, "_blank");
+
+    if (!googleWindow) {
+
+        status.textContent =
+            "Google Reviews could not open in a new tab. Opening in this tab...";
+
+        window.location.href = GOOGLE_URL;
+
+        return;
+
+    }
+
+    googleWindow.opener = null;
+
+    submitButton.disabled = true;
+
+    status.textContent = "Opening Google Reviews and copying your review...";
+
+    const copied = await copyReview(review);
+
+    if (copied) {
+
+        status.textContent =
+            "Review copied successfully! Paste it on Google Reviews.";
+
+    } else {
+
+        status.textContent =
+            "Google Reviews opened. Copy failed — please copy your review manually.";
+
+    }
+
+    submitButton.disabled = false;
 
 });
 
 </script>
+
 </body>
 </html>
