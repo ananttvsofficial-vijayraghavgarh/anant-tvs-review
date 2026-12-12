@@ -3,438 +3,167 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anant TVS | Share Your Experience</title>
+<title>Anant TVS | Customer Feedback</title>
 
 <style>
-* { box-sizing: border-box; }
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fc;color:#102b55;font-family:Arial,sans-serif}
+.container{max-width:650px;margin:auto;background:white;min-height:100vh;box-shadow:0 5px 30px #102b5515}
 
-:root {
-  --navy: #102b55;
-  --blue: #0759c7;
-  --red: #e31b35;
-  --gold: #ffb900;
-  --bg: #f3f6fc;
+.hero{
+min-height:260px;
+background:linear-gradient(rgba(4,17,39,.35),rgba(4,17,39,.75)),url("showroom.png") center/cover no-repeat;
+display:flex;flex-direction:column;justify-content:center;align-items:center;
+text-align:center;color:white;padding:25px;border-bottom:7px solid #e31b35
 }
+.hero h1{font-size:clamp(32px,8vw,48px);font-weight:900;letter-spacing:2px;margin:0}
+.hero p{font-size:16px;font-weight:bold;letter-spacing:3px;margin:10px 0 0}
 
-body {
-  margin: 0;
-  padding: 0;
-  background: var(--bg);
-  color: var(--navy);
-  font-family: Arial, sans-serif;
-}
+.content{padding:25px 20px}
+.intro{text-align:center;margin-bottom:22px}
+.intro h2{font-size:27px;margin:0 0 10px}
+.intro p{color:#52627b;line-height:1.5;font-size:15px}
 
-.container {
-  max-width: 650px;
-  margin: 0 auto;
-  background: white;
-  min-height: 100vh;
-  box-shadow: 0 5px 30px #102b5515;
-}
+.card{background:white;border:1px solid #e0e8f4;border-radius:17px;padding:17px;margin-bottom:14px;box-shadow:0 4px 14px #102b5509}
+.section-title{font-size:18px;font-weight:bold;margin:0 0 15px}
+.help-text{color:#52627b;font-size:14px;line-height:1.5}
 
-/* SHOWROOM HERO */
+.stars{display:flex;justify-content:center;gap:9px}
+.star{background:none;border:0;padding:0;font-size:45px;color:#d7dfeb;cursor:pointer}
+.star.active{color:#ffb900}
+.rating-label{text-align:center;margin-top:10px;font-size:14px;color:#16834a;min-height:20px}
 
-.hero {
-  min-height: 260px;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(4,17,39,.35),
-      rgba(4,17,39,.72)
-    ),
-    url("showroom.png") center 55% / cover no-repeat;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  color: white;
-  padding: 25px 15px;
-  border-bottom: 7px solid var(--red);
-}
+.comment{display:flex;align-items:flex-start;gap:11px;border:1px solid #dce5f1;border-radius:12px;padding:13px;margin-bottom:9px;cursor:pointer;font-size:14px;line-height:1.6}
+.comment.selected{border:2px solid #159447;background:#effaf3}
+.comment input{margin-top:4px;accent-color:#159447;flex-shrink:0}
 
-.hero h1 {
-  font-size: clamp(32px, 8vw, 48px);
-  font-weight: 900;
-  letter-spacing: 2px;
-  margin: 0;
-  text-shadow: 0 3px 12px #0009;
-}
+.more-button{width:100%;padding:13px;border-radius:10px;background:#edf5ff;color:#0759c7;border:1px solid #cbdfff;font-size:15px;font-weight:bold;cursor:pointer}
 
-.hero p {
-  font-size: 17px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  margin: 9px 0 0;
-  text-shadow: 0 2px 8px #000;
-}
+textarea{width:100%;min-height:130px;resize:vertical;padding:14px;font-family:Arial,sans-serif;font-size:15px;line-height:1.6;border:1px solid #dce5f1;border-radius:12px;color:#102b55}
+textarea:focus{outline:2px solid #8bb9fa}
+.counter{text-align:right;font-size:12px;color:#687890;margin-top:5px}
 
-/* MAIN */
+.action-button{width:100%;background:#0759c7;color:white;padding:17px 12px;border:0;border-radius:12px;margin-top:17px;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 5px 14px #0759c72c}
+.action-button:disabled{opacity:.6}
+.status{text-align:center;font-size:13px;color:#16834a;margin-top:12px;line-height:1.5}
+.note{background:#edf5ff;padding:13px;border-radius:11px;margin-top:15px;color:#334e70;font-size:13px;line-height:1.6}
+.footer{background:#102b55;color:white;text-align:center;padding:22px 15px;font-size:14px}
 
-.content {
-  padding: 25px 20px;
-}
-
-.intro {
-  text-align: center;
-  margin-bottom: 22px;
-}
-
-.intro h2 {
-  font-size: 27px;
-  margin: 0 0 10px;
-  color: var(--navy);
-}
-
-.intro p {
-  color: #52627b;
-  line-height: 1.5;
-  margin: 0;
-  font-size: 15px;
-}
-
-.card {
-  background: white;
-  border: 1px solid #e0e8f4;
-  border-radius: 17px;
-  padding: 17px;
-  margin-bottom: 14px;
-  box-shadow: 0 4px 14px #102b5509;
-}
-
-.section-title {
-  font-size: 18px;
-  font-weight: bold;
-  margin: 0 0 15px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.section-icon {
-  color: var(--red);
-  font-size: 23px;
-}
-
-/* STARS */
-
-.stars {
-  display: flex;
-  justify-content: center;
-  gap: 9px;
-}
-
-.star {
-  background: none;
-  border: none;
-  padding: 0;
-  font-size: 45px;
-  color: #d7dfeb;
-  cursor: pointer;
-}
-
-.star.active {
-  color: var(--gold);
-}
-
-.rating-label {
-  text-align: center;
-  margin-top: 10px;
-  font-size: 14px;
-  color: #16834a;
-  min-height: 20px;
-}
-
-/* COMMENTS */
-
-.help-text {
-  color: #52627b;
-  font-size: 14px;
-  line-height: 1.5;
-  margin: -5px 0 14px;
-}
-
-.comment {
-  display: flex;
-  align-items: flex-start;
-  gap: 11px;
-  border: 1px solid #dce5f1;
-  border-radius: 12px;
-  padding: 13px;
-  margin-bottom: 9px;
-  cursor: pointer;
-  font-size: 14px;
-  line-height: 1.5;
-  transition: .2s;
-}
-
-.comment.selected {
-  border: 2px solid #159447;
-  background: #effaf3;
-}
-
-.comment input {
-  margin-top: 3px;
-  flex-shrink: 0;
-  accent-color: #159447;
-}
-
-.more-button {
-  width: 100%;
-  padding: 13px;
-  border-radius: 10px;
-  background: #edf5ff;
-  color: var(--blue);
-  border: 1px solid #cbdfff;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-/* EDIT REVIEW */
-
-textarea {
-  width: 100%;
-  min-height: 125px;
-  resize: vertical;
-  padding: 14px;
-  font-family: Arial, sans-serif;
-  font-size: 15px;
-  line-height: 1.6;
-  border: 1px solid #dce5f1;
-  border-radius: 12px;
-  color: var(--navy);
-}
-
-textarea:focus {
-  outline: 2px solid #8bb9fa;
-}
-
-.counter {
-  text-align: right;
-  font-size: 12px;
-  color: #687890;
-  margin-top: 5px;
-}
-
-/* SINGLE ACTION BUTTON */
-
-.action-button {
-  width: 100%;
-  background: var(--blue);
-  color: white;
-  padding: 17px 12px;
-  border: 0;
-  border-radius: 12px;
-  margin-top: 17px;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-  box-shadow: 0 5px 14px #0759c72c;
-}
-
-.action-button:disabled {
-  opacity: .6;
-  cursor: wait;
-}
-
-.note {
-  background: #edf5ff;
-  padding: 13px;
-  border-radius: 11px;
-  margin-top: 15px;
-  color: #334e70;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.status {
-  text-align: center;
-  font-size: 13px;
-  color: #16834a;
-  margin-top: 12px;
-}
-
-.footer {
-  background: var(--navy);
-  color: white;
-  text-align: center;
-  padding: 22px 15px;
-  font-size: 14px;
-}
-
-.footer strong {
-  font-size: 19px;
-  margin-right: 10px;
-}
-
-@media(max-width:420px) {
-  .hero { min-height: 210px; }
-  .content { padding: 20px 13px; }
-  .star { font-size: 38px; }
-  .intro h2 { font-size: 23px; }
+@media(max-width:420px){
+.hero{min-height:210px}
+.content{padding:20px 13px}
+.star{font-size:38px}
+.intro h2{font-size:23px}
 }
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
-  <!-- SHOWROOM BACKGROUND -->
+<header class="hero">
+<h1>ANANT TVS</h1>
+<p>VIJAYRAGHAVGARH</p>
+</header>
 
-  <header class="hero">
-    <h1>ANANT TVS</h1>
-    <p>VIJAYRAGHAVGARH</p>
-  </header>
+<main class="content">
 
-  <main class="content">
+<div class="intro">
+<h2>Share Your Experience</h2>
+<p>Your honest feedback helps us serve you better and improve our services.</p>
+</div>
 
-    <div class="intro">
-      <h2>Share Your Experience</h2>
-      <p>
-        Your honest feedback helps us serve you better
-        and continuously improve our services.
-      </p>
-    </div>
+<section class="card">
+<h3 class="section-title">1. Rate Your Experience</h3>
+<div class="stars">
+<button class="star" data-rating="1">★</button>
+<button class="star" data-rating="2">★</button>
+<button class="star" data-rating="3">★</button>
+<button class="star" data-rating="4">★</button>
+<button class="star" data-rating="5">★</button>
+</div>
+<div class="rating-label" id="ratingLabel">Please select your rating</div>
+</section>
 
-    <!-- RATING -->
+<section class="card">
+<h3 class="section-title">2. Choose a Review Suggestion</h3>
+<p class="help-text">Choose a suggestion that matches your actual experience. You can edit it below.</p>
+<div id="comments"></div>
+<button class="more-button" id="moreButton">+ Show 17 More Suggestions ↓</button>
+</section>
 
-    <section class="card">
+<section class="card">
+<h3 class="section-title">3. Your Review</h3>
+<textarea id="reviewText" maxlength="1000" placeholder="Write about your experience..."></textarea>
+<div class="counter" id="counter">0 / 1000</div>
 
-      <h3 class="section-title">
-        <span class="section-icon">☆</span>
-        1. Rate Your Experience
-      </h3>
+<button class="action-button" id="submitButton">
+SHARE YOUR FEEDBACK →
+</button>
 
-      <div class="stars">
-        <button class="star" data-rating="1" aria-label="1 star">★</button>
-        <button class="star" data-rating="2" aria-label="2 stars">★</button>
-        <button class="star" data-rating="3" aria-label="3 stars">★</button>
-        <button class="star" data-rating="4" aria-label="4 stars">★</button>
-        <button class="star" data-rating="5" aria-label="5 stars">★</button>
-      </div>
+<div class="status" id="status"></div>
 
-      <div class="rating-label" id="ratingLabel">
-        Please select your rating
-      </div>
+<div class="note">
+Your review will be copied and Google Reviews will open. Please select your own rating, paste your review and submit it yourself.
+</div>
+</section>
 
-    </section>
+</main>
 
-    <!-- COMMENTS -->
-
-    <section class="card">
-
-      <h3 class="section-title">
-        <span class="section-icon">☏</span>
-        2. Choose a Review Suggestion
-      </h3>
-
-      <p class="help-text">
-        Select a comment matching your experience.
-        You can edit it below.
-      </p>
-
-      <div id="comments"></div>
-
-      <button class="more-button" id="moreButton">
-        + Show 17 More Suggestions ↓
-      </button>
-
-    </section>
-
-    <!-- REVIEW EDITOR -->
-
-    <section class="card">
-
-      <h3 class="section-title">
-        <span class="section-icon">✎</span>
-        3. Your Review
-      </h3>
-
-      <textarea
-        id="reviewText"
-        maxlength="1000"
-        placeholder="Write about your experience..."
-      ></textarea>
-
-      <div class="counter" id="counter">0 / 1000</div>
-
-      <button
-        class="action-button"
-        id="submitButton"
-      >
-        COPY REVIEW & OPEN GOOGLE REVIEWS ↗
-      </button>
-
-      <div class="status" id="status"></div>
-
-      <div class="note">
-        ℹ️ After opening Google, paste your review,
-        select your rating and submit it yourself.
-        Your review will only be published after your confirmation.
-      </div>
-
-    </section>
-
-  </main>
-
-  <footer class="footer">
-    <strong>TVS</strong>
-    | Thank You for Choosing Anant TVS ❤️
-  </footer>
+<footer class="footer">
+Thank You for Choosing Anant TVS ❤️
+<br><br>
+Vijayraghavgarh, Madhya Pradesh
+</footer>
 
 </div>
 
 <script>
-
-// Google search/reviews page for Anant TVS.
-// Replace with the verified direct review URL when available.
 
 const GOOGLE_URL =
 "https://www.google.com/search?q=anant+tvs+vijayraghavgarh+reviews";
 
 const suggestions = [
 
-"I visited Anant TVS for [purchase/service/enquiry]. My experience was [describe your experience].",
+"I visited Anant TVS to enquire about a TVS vehicle and explore the available models.",
 
-"The staff at Anant TVS was [describe how you were treated].",
+"I visited Anant TVS to compare different TVS models and understand their features.",
 
-"My vehicle purchase experience was [describe what went well or what could improve].",
+"I visited the showroom for a TVS vehicle enquiry and explored the available options.",
 
-"The team explained the TVS vehicle features [describe your experience].",
+"I had a test ride at Anant TVS and would like to share my experience with the vehicle.",
 
-"I received assistance with [booking/finance/documentation]. My experience was [details].",
+"I visited Anant TVS to discuss vehicle pricing and available finance options.",
 
-"I visited Anant TVS for servicing. The service experience was [details].",
+"I visited Anant TVS to understand the vehicle booking process and required formalities.",
 
-"The service team explained the work required on my vehicle [details].",
+"I would like to share my experience regarding the vehicle delivery process at Anant TVS.",
 
-"My test ride experience was [describe your experience].",
+"I visited Anant TVS for vehicle servicing and would like to share my service experience.",
 
-"The team helped me compare different TVS models [details].",
+"I visited Anant TVS for routine maintenance of my TVS vehicle.",
 
-"My interaction with the sales executive was [details].",
+"I visited Anant TVS to discuss a repair or maintenance concern with my vehicle.",
 
-"I received information about pricing and available options [details].",
+"I visited Anant TVS to enquire about genuine TVS spare parts and accessories.",
 
-"My vehicle delivery experience was [details].",
+"I would like to share my experience regarding the vehicle warranty information provided at Anant TVS.",
 
-"The team helped me with vehicle documentation [details].",
+"I visited Anant TVS to understand the vehicle documentation and purchase formalities.",
 
-"The showroom facilities were [describe what you observed].",
+"I would like to share my experience regarding the vehicle exchange options at Anant TVS.",
 
-"My finance process experience was [details].",
+"I visited Anant TVS to understand the features, mileage and specifications of a TVS vehicle.",
 
-"The staff answered my questions about the vehicle [details].",
+"I would like to share my experience regarding the communication and follow-up from Anant TVS.",
 
-"I visited Anant TVS for [reason]. The team helped me with [details].",
+"I visited Anant TVS to discuss my vehicle-related questions and get the required information.",
 
-"My experience with the service advisor was [details].",
+"I would like to share my experience with the staff interaction during my visit to Anant TVS.",
 
-"The team explained the vehicle maintenance schedule [details].",
+"I would like to share my feedback about the waiting time and overall showroom visit.",
 
-"My overall experience at Anant TVS was [your honest feedback]."
+"I visited Anant TVS and would like to share my overall feedback about my experience."
 
 ];
 
@@ -444,93 +173,59 @@ let showAll = false;
 const commentsBox = document.getElementById("comments");
 const reviewText = document.getElementById("reviewText");
 const status = document.getElementById("status");
-const moreButton = document.getElementById("moreButton");
-
-// RATING
 
 document.querySelectorAll(".star").forEach(star => {
+star.addEventListener("click", () => {
+selectedRating = Number(star.dataset.rating);
 
-  star.addEventListener("click", () => {
-
-    selectedRating = Number(star.dataset.rating);
-
-    document.querySelectorAll(".star").forEach(item => {
-
-      item.classList.toggle(
-        "active",
-        Number(item.dataset.rating) <= selectedRating
-      );
-
-    });
-
-    document.getElementById("ratingLabel").textContent =
-      selectedRating + " Star(s) selected";
-
-  });
-
+document.querySelectorAll(".star").forEach(item => {
+item.classList.toggle("active",Number(item.dataset.rating)<=selectedRating);
 });
 
-// COMMENT DISPLAY
+document.getElementById("ratingLabel").textContent =
+selectedRating + " Star(s) selected";
+});
+});
 
 function renderComments() {
+commentsBox.innerHTML = "";
 
-  commentsBox.innerHTML = "";
+suggestions.forEach((comment,index) => {
+if (!showAll && index >= 3) return;
 
-  suggestions.forEach((comment,index) => {
+const label = document.createElement("label");
+label.className = "comment";
 
-    if (!showAll && index > 2) return;
+const radio = document.createElement("input");
+radio.type = "radio";
+radio.name = "reviewSuggestion";
+radio.value = index;
 
-    const label = document.createElement("label");
-    label.className = "comment";
+const span = document.createElement("span");
+span.textContent = comment;
 
-    const radio = document.createElement("input");
-    radio.type = "radio";
-    radio.name = "reviewSuggestion";
-    radio.value = index;
-
-    const span = document.createElement("span");
-    span.textContent = comment;
-
-    radio.addEventListener("change", () => {
-
-      document.querySelectorAll(".comment").forEach(item => {
-        item.classList.remove("selected");
-      });
-
-      label.classList.add("selected");
-      reviewText.value = comment;
-      updateCounter();
-
-    });
-
-    label.append(radio,span);
-    commentsBox.appendChild(label);
-
-  });
-
-  const selected = commentsBox.querySelector(
-    'input[name="reviewSuggestion"]:checked'
-  );
-
-  if (!selected && commentsBox.firstElementChild) {
-    // No automatic selection change here.
-  }
-
-}
-
-moreButton.addEventListener("click", () => {
-
-  showAll = !showAll;
-
-  renderComments();
-
-  moreButton.textContent = showAll
-    ? "Show Less ↑"
-    : "+ Show 17 More Suggestions ↓";
-
+radio.addEventListener("change", () => {
+document.querySelectorAll(".comment").forEach(item => item.classList.remove("selected"));
+label.classList.add("selected");
+reviewText.value = comment;
+updateCounter();
+status.textContent = "";
 });
 
-// DEFAULT FIRST SUGGESTION
+label.append(radio,span);
+commentsBox.appendChild(label);
+});
+}
+
+const moreButton = document.getElementById("moreButton");
+
+moreButton.addEventListener("click", () => {
+showAll = !showAll;
+renderComments();
+moreButton.textContent = showAll
+? "Show Less ↑"
+: "+ Show 17 More Suggestions ↓";
+});
 
 renderComments();
 
@@ -538,72 +233,50 @@ const firstRadio = commentsBox.querySelector("input");
 firstRadio.checked = true;
 firstRadio.dispatchEvent(new Event("change"));
 
-// CHARACTER COUNTER
-
 function updateCounter() {
-
-  document.getElementById("counter").textContent =
-    reviewText.value.length + " / 1000";
-
+document.getElementById("counter").textContent =
+reviewText.value.length + " / 1000";
 }
 
-reviewText.addEventListener("input", updateCounter);
+reviewText.addEventListener("input", () => {
+updateCounter();
+status.textContent = "";
+});
 
-// COPY REVIEW + OPEN GOOGLE
+document.getElementById("submitButton").addEventListener("click", async () => {
 
-document.getElementById("submitButton")
-.addEventListener("click", async () => {
+const review = reviewText.value.trim();
 
-  if (selectedRating === 0) {
-    alert("Please select your rating first.");
-    return;
-  }
+if (!review) {
+alert("Please select or write your review first.");
+return;
+}
 
-  if (!reviewText.value.trim()) {
-    alert("Please enter your review.");
-    return;
-  }
+const googleWindow = window.open("about:blank","_blank");
 
-  const button = document.getElementById("submitButton");
+try {
+await navigator.clipboard.writeText(review);
 
-  button.disabled = true;
-  status.textContent = "Opening Google Reviews...";
+status.textContent =
+"Review copied! Paste it on Google Reviews.";
 
-  // Open in response to the user's direct click.
-  const googleWindow = window.open("about:blank", "_blank");
+if (googleWindow) {
+googleWindow.location.href = GOOGLE_URL;
+} else {
+window.location.href = GOOGLE_URL;
+}
 
-  try {
+} catch(error) {
 
-    await navigator.clipboard.writeText(reviewText.value);
+if (googleWindow) googleWindow.close();
 
-    status.textContent =
-      "Review copied! Paste it on Google and submit.";
+status.textContent =
+"Clipboard access failed. Please allow clipboard access and try again.";
 
-  } catch(error) {
-
-    if (googleWindow) googleWindow.close();
-
-    button.disabled = false;
-
-    alert(
-      "Automatic copy was not allowed. Please copy the review manually and try again."
-    );
-
-    return;
-
-  }
-
-  if (googleWindow) {
-    googleWindow.location.href = GOOGLE_URL;
-  } else {
-    window.location.href = GOOGLE_URL;
-  }
-
-  button.disabled = false;
+}
 
 });
 
 </script>
-
 </body>
 </html>
