@@ -560,56 +560,24 @@ async function copyReview(review) {
 }
 
 // SHARE FEEDBACK BUTTON
-
 submitButton.addEventListener("click", async () => {
 
     const review = reviewText.value.trim();
 
     if (!review) {
-
         alert("Please select or write your review first.");
-
         return;
-
     }
 
-    // Open Google immediately during the button click.
-    // Do not wait for clipboard permission before opening it.
+    // Open Google review page immediately
+    window.open(GOOGLE_URL, "_blank");
 
-    const googleWindow = window.open(GOOGLE_URL, "_blank");
-
-    if (!googleWindow) {
-
-        status.textContent =
-            "Google Reviews could not open in a new tab. Opening in this tab...";
-
-        window.location.href = GOOGLE_URL;
-
-        return;
-
-    }
-
-    googleWindow.opener = null;
-
-    submitButton.disabled = true;
-
-    status.textContent = "Opening Google Reviews and copying your review...";
-
+    // Copy review separately
     const copied = await copyReview(review);
 
-    if (copied) {
-
-        status.textContent =
-            "Review copied successfully! Paste it on Google Reviews.";
-
-    } else {
-
-        status.textContent =
-            "Google Reviews opened. Copy failed — please copy your review manually.";
-
-    }
-
-    submitButton.disabled = false;
+    status.textContent = copied
+        ? "Review copied! Paste it on Google Reviews."
+        : "Google opened. Please copy your review manually.";
 
 });
 
