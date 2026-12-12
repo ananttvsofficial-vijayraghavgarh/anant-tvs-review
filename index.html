@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anant TVS - Customer Reviews</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #f3f6fa;
+  font-family: Arial, sans-serif;
+  color: #172b45;
+}
+
+.container {
+  max-width: 480px;
+  margin: 20px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 5px 25px #00000012;
+}
+
+.header {
+  background: #102a43;
+  color: white;
+  padding: 22px;
+  text-align: center;
+  border-radius: 13px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 27px;
+}
+
+.header p {
+  margin-bottom: 0;
+  font-size: 13px;
+}
+
+h2 {
+  text-align: center;
+  font-size: 21px;
+  margin-top: 25px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #667085;
+  font-size: 14px;
+}
+
+.stars {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin: 20px 0 8px;
+}
+
+.star {
+  font-size: 38px;
+  color: #cbd5e1;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+.star.active {
+  color: #f4b400;
+}
+
+.rating-label {
+  text-align: center;
+  color: #667085;
+  font-size: 13px;
+  min-height: 18px;
+}
+
+.section-title {
+  font-weight: bold;
+  margin-top: 25px;
+  margin-bottom: 12px;
+}
+
+.comment {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border: 1px solid #e2e8f0;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 9px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.comment.selected {
+  border: 2px solid #16845b;
+  background: #f0faf5;
+}
+
+.comment input {
+  margin-top: 4px;
+  accent-color: #16845b;
+}
+
+textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 12px;
+  border: 1px solid #d5dce5;
+  border-radius: 10px;
+  font-size: 14px;
+  resize: vertical;
+}
+
+button.action {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: bold;
+  margin-top: 12px;
+  cursor: pointer;
+}
+
+.copy {
+  background: #102a43;
+  color: white;
+}
+
+.google {
+  background: #e8eef5;
+  color: #102a43;
+}
+
+.note {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #667085;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  color: #667085;
+  font-size: 11px;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h1>ANANT TVS</h1>
+    <p>VIJAYRAGHAVGARH</p>
+  </div>
+
+  <h2>Share Your Experience</h2>
+
+  <p class="subtitle">
+    Your honest feedback helps us improve.
+  </p>
+
+  <div class="section-title">
+    1. Select Your Rating
+  </div>
+
+  <div class="stars">
+    <button class="star" data-rating="1">★</button>
+    <button class="star" data-rating="2">★</button>
+    <button class="star" data-rating="3">★</button>
+    <button class="star" data-rating="4">★</button>
+    <button class="star" data-rating="5">★</button>
+  </div>
+
+  <div class="rating-label" id="ratingLabel">
+    Please select your rating
+  </div>
+
+  <div class="section-title">
+    2. Select a Review Comment
+  </div>
+
+  <div id="comments"></div>
+
+  <div class="section-title">
+    3. Review Text (You Can Edit)
+  </div>
+
+  <textarea id="reviewText"
+    placeholder="Select a comment or write your own experience..."></textarea>
+
+  <p class="note">
+    Please select only a comment that genuinely describes your
+    experience. You can edit it before posting.
+  </p>
+
+  <button class="action copy" id="copyButton">
+    Copy Review & Open Google
+  </button>
+
+  <button class="action google" id="googleButton">
+    Open Google Review
+  </button>
+
+  <p class="note" id="status"></p>
+
+  <footer>
+    Thank you for visiting Anant TVS.
+  </footer>
+
+</div>
+
+<script>
+
+const GOOGLE_REVIEW_URL =
+"https://search.google.com/local/writereview?placeid=ChIJH72vdwDlgzkRUtr-l7hoBgw";
+
+const comments = [
+
+"I visited Anant TVS for [purchase/service]. My experience was [describe your experience].",
+
+"The staff at Anant TVS [describe how the staff treated you].",
+
+"I visited the showroom for [reason]. The team helped me with [details].",
+
+"My vehicle purchase experience was [describe your actual experience].",
+
+"The service team helped me with [service details]. My feedback is [your opinion].",
+
+"I received assistance with [booking/documentation/finance]. My experience was [details].",
+
+"The showroom visit was [describe your experience].",
+
+"I visited Anant TVS for a test ride. My experience was [details].",
+
+"The team explained [vehicle/features/pricing] to me. My feedback is [details].",
+
+"My experience with the sales team was [describe honestly].",
+
+"I visited for vehicle servicing. The work completed was [details].",
+
+"The staff helped me understand the available TVS models. My experience was [details].",
+
+"My vehicle delivery experience was [describe your experience].",
+
+"I received support with my vehicle booking. My feedback is [details].",
+
+"The showroom facilities and cleanliness were [describe your observation].",
+
+"My interaction with the customer support team was [details].",
+
+"I visited Anant TVS for [reason]. The part I appreciated was [details].",
+
+"My experience with the documentation process was [details].",
+
+"I would describe my overall showroom experience as [your honest opinion].",
+
+"My feedback about Anant TVS is [write what you genuinely experienced]."
+
+];
+
+let selectedRating = 0;
+
+const stars = document.querySelectorAll(".star");
+const ratingLabel = document.getElementById("ratingLabel");
+const commentsBox = document.getElementById("comments");
+const reviewText = document.getElementById("reviewText");
+
+// Rating selection
+
+stars.forEach(star => {
+
+  star.addEventListener("click", () => {
+
+    selectedRating = Number(star.dataset.rating);
+
+    stars.forEach(item => {
+      item.classList.toggle(
+        "active",
+        Number(item.dataset.rating) <= selectedRating
+      );
+    });
+
+    ratingLabel.textContent =
+      `You selected ${selectedRating} star(s)`;
+
+  });
+
+});
+
+// Display 20 comments
+
+comments.forEach((comment, index) => {
+
+  const label = document.createElement("label");
+  label.className = "comment";
+
+  const radio = document.createElement("input");
+  radio.type = "radio";
+  radio.name = "reviewComment";
+
+  const text = document.createElement("span");
+  text.textContent = `${index + 1}. ${comment}`;
+
+  radio.addEventListener("change", () => {
+
+    document.querySelectorAll(".comment").forEach(item => {
+      item.classList.remove("selected");
+    });
+
+    label.classList.add("selected");
+    reviewText.value = comment;
+
+  });
+
+  label.appendChild(radio);
+  label.appendChild(text);
+
+  commentsBox.appendChild(label);
+
+});
+
+// Copy review and open Google
+
+document.getElementById("copyButton")
+.addEventListener("click", async () => {
+
+  if (selectedRating === 0) {
+    alert("Please select your genuine rating first.");
+    return;
+  }
+
+  if (!reviewText.value.trim()) {
+    alert("Please write your review first.");
+    return;
+  }
+
+  // Open Google directly from the user click
+  window.open(GOOGLE_REVIEW_URL, "_blank");
+
+  try {
+
+    await navigator.clipboard.writeText(reviewText.value);
+
+    document.getElementById("status").textContent =
+      "Review copied! Paste it into Google and submit your review.";
+
+  } catch (error) {
+
+    document.getElementById("status").textContent =
+      "Google opened. Please copy your review text manually.";
+
+  }
+
+});
+
+// Direct Google button
+
+document.getElementById("googleButton")
+.addEventListener("click", () => {
+
+  window.open(GOOGLE_REVIEW_URL, "_blank");
+
+});
+
+</script>
+
+</body>
+</html>
